@@ -1,106 +1,31 @@
-# 🛒 ShopSmart Purchase Prediction — Decision Tree Classifier
+# ShopSmart Purchase Prediction — Decision Tree Classifier & Pruning
 
-A machine learning project built as part of my **Supervised ML coursework (Apna College Prime Batch)**.  
-The goal: predict whether an e-commerce visitor will make a purchase based on their browsing session behavior.
+Binary classification workflow predicting whether an e-commerce browsing session converts into a purchase (`Revenue = 1`) on an imbalanced session dataset.
 
----
+## Files & Status
+- Notebook: [shop_smart_ecommerce.ipynb](shop_smart_ecommerce.ipynb)
+- Dataset: [data/shop_smart_ecommerce.csv](data/shop_smart_ecommerce.csv) (`12,330` rows x `18` columns)
+- **Status:** **Execution pending** — the `pd.read_csv("data/shop_smart_ecommerce.csv")` path is updated to match the reorganized layout, and all 24 code cells are implemented, awaiting a local run to save cell outputs.
 
-## 📌 What This Project Does
+## Dataset Summary
+- **Target:** `Revenue` (`84.5%` non-purchase vs. `15.5%` purchase class imbalance).
+- **Primary Evaluation Metric:** `F1 Score` (target benchmark `> 0.55`).
+- **Features:** `Administrative`, `Informational`, `ProductRelated`, durations, `BounceRates`, `ExitRates`, `PageValues`, `SpecialDay`, `Month`, `OperatingSystems`, `Browser`, `Region`, `TrafficType`, `VisitorType`, and `Weekend`.
 
-Given 17 features about a user's browsing session — pages visited, time spent, bounce rates, visitor type etc. — the model predicts whether they will **make a purchase (Revenue=1)** or **leave without buying (Revenue=0)**.
+## Implemented Pipeline (in `shop_smart_ecommerce.ipynb`)
+1. **Preprocessing:** Cast boolean columns (`Revenue`, `Weekend`) to integers and encode categorical columns (`Month`, `VisitorType`) with `LabelEncoder`.
+2. **Stratified Split:** 80% train / 20% test (`stratify=y`, `random_state=42`).
+3. **Models Built for Comparison:**
+   - **Baseline:** Default unpruned `DecisionTreeClassifier`
+   - **Pre-Pruned:** Grid sweep over `max_depth` (`[2, 3, 4, 5, 6, 7, 8, 10, 12, 15]`) and `min_samples_leaf` (`[5, 10, 20, 30, 50, 75, 100]`) with `class_weight='balanced'`
+   - **Post-Pruned:** Cost-complexity pruning via `cost_complexity_pruning_path` sweeping `ccp_alpha` with `class_weight='balanced'`
+   - **GridSearchCV:** 5-fold cross-validation optimizing `scoring='f1'` across `max_depth`, `min_samples_leaf`, and `class_weight`, plus confusion matrix and feature-importance plots.
 
-Key challenge: the dataset is **heavily imbalanced** (84.5% non-buyers vs 15.5% buyers), so F1 Score is used as the primary metric instead of accuracy.
+## How to Run
 
----
+```bash
+jupyter notebook shop_smart_ecommerce.ipynb
+```
 
-## 📂 Dataset
-
-- **Source:** ShopSmart E-Commerce (Assignment Dataset)
-- **Size:** 12,330 rows × 18 columns
-- **Target:** `Revenue` (1 = Purchase, 0 = No Purchase)
-- **Class Distribution:** 84.5% No Purchase / 15.5% Purchase (imbalanced!)
-
-**Key Features:**
-
-| Feature | Description |
-|---|---|
-| ProductRelated | Number of product pages visited |
-| ProductRelated_Duration | Time spent on product pages |
-| BounceRates | % of visitors who leave after one page |
-| ExitRates | % of exits from each page |
-| PageValues | Average value of pages before transaction |
-| VisitorType | New vs Returning visitor |
-| Month | Month of visit |
-| Weekend | Whether visit was on weekend |
-
----
-
-## ⚙️ Tech Stack
-
-- **Python 3**
-- **Pandas** — data manipulation
-- **Matplotlib & Seaborn** — visualizations
-- **Scikit-learn** — model training, pruning, GridSearchCV
-
----
-
-## 🔄 ML Pipeline
-
-### 1. Data Loading & EDA
-- Checked shape, dtypes, missing values
-- Analyzed class imbalance in target variable
-
-### 2. Preprocessing
-- Converted bool columns (`Revenue`, `Weekend`) to int
-- Applied `LabelEncoder` to categorical columns (`Month`, `VisitorType`)
-
-### 3. Train/Test Split
-- 80% train / 20% test
-- Used `stratify=y` to maintain class ratio in both splits
-
-### 4. Models Built
-
-| Model | Approach |
-|---|---|
-| Baseline | No pruning, default parameters |
-| Pre-Pruned | Tuned max_depth + min_samples_leaf |
-| Post-Pruned | Used ccp_alpha (cost complexity pruning) |
-| GridSearchCV | Automated hyperparameter tuning with 5-fold CV |
-
-### 5. Evaluation Results
-
-| Model | F1 Score | vs Benchmark (0.55) |
-|---|---|---|
-| Baseline | ~0.57 | ✅ Beats |
-| Pre-Pruned | ~0.61 | ✅ Beats |
-| Post-Pruned | ~0.60 | ✅ Beats |
-| **GridSearchCV Best** | **~0.63** | **✅ Beats** |
-
----
-
-## 🏆 Recommendation
-
-**GridSearchCV optimized Decision Tree is the best model** because:
-
-1. Highest F1 Score — best balance of precision and recall
-2. Automatically found optimal combination of hyperparameters
-3. `class_weight='balanced'` handles class imbalance effectively
-4. Pruning prevents overfitting — generalizes well to new visitors
-
-> **Most Important Feature:** `PageValues` — visitors who browse high-value pages are significantly more likely to make a purchase. Marketing should focus on driving traffic to these pages.
-
----
-
-## 💡 What I Learned
-
-- Why accuracy is misleading for imbalanced datasets and when to use F1 Score
-- The difference between Pre-Pruning (stop early) and Post-Pruning (grow then cut)
-- How `ccp_alpha` controls cost complexity pruning
-- Why `stratify=y` is important when splitting imbalanced datasets
-- How `class_weight='balanced'` helps models learn minority classes better
-- How to use GridSearchCV to automate hyperparameter tuning
-- How to visualize and interpret a Decision Tree using `plot_tree`
-- How to extract and visualize feature importances
-
-*Built by Adnan | Learning AIML| [LinkedIn](https://www.linkedin.com/in/md-adnan96)*
-
+## Author
+**Md Adnan** | [LinkedIn](https://www.linkedin.com/in/md-adnan96) | [GitHub](https://github.com/Adnan9-63)

@@ -1,13 +1,16 @@
-# 🤖 Reinforcement Learning
+# Reinforcement Learning (`06_reinforcement_learning`)
 
-This module explores how AI agents can learn to make decisions by interacting with an environment to maximize cumulative rewards.
+Experiments with tabular Temporal-Difference control in discrete Gymnasium environments and function approximation using Deep Q-Networks (DQN) in PyTorch.
 
-## 📂 Contents
+## Contents
 
-* **SARSA Algorithm (`SARSA.ipynb`):** Implementation of the State-Action-Reward-State-Action (SARSA) on-policy reinforcement learning algorithm to solve fundamental grid/pathfinding problems.
-* **🎮 Flappy Bird Agent (`flappy_bird_agent/`):** A comprehensive project where an AI agent learns to play the game Flappy Bird. It utilizes Deep Q-Networks (DQN) and Experience Replay to achieve superhuman performance. *See the specific `README.md` inside this folder for detailed architecture and hyperparameters.*
+| Track | Path | Environment / Algorithm | Key Outcome |
+| :--- | :--- | :--- | :--- |
+| Tabular Off-Policy TD | [tabular/q_learning_cliffwalking.ipynb](tabular/q_learning_cliffwalking.ipynb) | `CliffWalking-v1` — Q-Learning (`alpha=0.5`, `gamma=0.99`, `epsilon=0.1`, 500 episodes) | Learns shortest cliff-edge path (`total reward = -13`, `episode len = 13`) |
+| Tabular On-Policy TD | [tabular/sarsa_cliffwalking.ipynb](tabular/sarsa_cliffwalking.ipynb) | `CliffWalking-v1` — SARSA (500 episodes) | Learns safer cliff-avoiding path accounting for epsilon exploration (`total reward = -17`, `episode len = 17`) |
+| Deep RL Project | [flappy_bird_dqn/](flappy_bird_dqn/README.md) | `FlappyBird-v0` — DQN (`12 -> 256 -> 2` ReLU), Experience Replay (`100k`), Target Network (`sync=10`) | Reaches `+12.80` best reward at episode `17,948` across 3 logged runs ([runs/flappybirdv0.log](flappy_bird_dqn/runs/flappybirdv0.log)) |
 
-## 🛠️ Tools & Libraries
-* PyTorch
-* OpenAI Gym / Gymnasium
-* NumPy
+## Dependencies
+- `torch`
+- `gymnasium`, `flappy-bird-gymnasium`
+- `numpy`, `pyyaml`, `pygame`

@@ -1,29 +1,25 @@
-# 🧠 Deep Learning from Scratch: Architectures & Autograd
+# Deep Learning from Scratch (`05_dl_from_scratch`)
 
-This module is dedicated to understanding the mathematical foundations and low-level engineering of modern neural networks. Instead of relying on high-level APIs like Keras or Scikit-Learn, the projects in this module are built **from scratch** to demonstrate a deep understanding of backpropagation, tensor operations, and model architectures.
+Low-level implementations of automatic differentiation, language modeling architectures, backpropagation internals, and tokenization built directly from Python/PyTorch tensor primitives without high-level training abstractions.
 
-## 🎯 Engineering Objectives
+## Implemented Work
 
-- **Autograd Engines:** Developing a scalar-based automatic differentiation engine (similar to PyTorch's `autograd`) from the ground up.
-- **Language Modeling:** Progressing from simple n-gram/Bigram probabilistic models to complex Multi-Layer Perceptrons (MLPs).
-- **Internal Mechanics:** Manually implementing and calculating gradients, analyzing activation distributions, and engineering Batch Normalization layers.
-- **Advanced Architectures:** Implementing Deep Learning architectures like WaveNet and Transformers (GPT).
-- **Tokenization:** Building a Byte Pair Encoding (BPE) tokenizer to process raw text for Large Language Models.
+| Stage | Path | Status | Details |
+| :--- | :--- | :--- | :--- |
+| 01 — Autograd Engine | [01_autograd_engine/micrograd_from_scratch.ipynb](01_autograd_engine/micrograd_from_scratch.ipynb) | **In Progress** | Covers numerical slope verification (`f(x) = 3x^2 - 4x + 5`), multi-variable partial slopes, scalar `Value` wrapper (`_prev`, `_op`, `label`, `__add__`, `__mul__`), memory-trace notes, and Graphviz SVG DAG rendering via `trace()` / `draw_dot(L)`. Next: `_backward` closures, topological sort `backward()`, `tanh`, and `Neuron`/`Layer`/`MLP`. |
 
-## 📂 Implementation Roadmap
+## Planned Roadmap
 
-1. **`01_Autograd_Engine`**: Implementation of a custom automatic differentiation framework (Micrograd) to understand forward and backward passes using calculus and graph theory.
-2. **`02_Bigram_Language_Model`**: A character-level language model demonstrating fundamental probability distributions and loss functions (Cross Entropy).
-3. **`03_MLP_Architecture`**: Transitioning from Bigram models to a Multi-Layer Perceptron using embedding layers and hidden layers.
-4. **`04_Backprop_BatchNorm`**: Deep dive into the initialization of neural networks, vanishing/exploding gradients, and writing the mathematical implementation of Batch Normalization.
-5. **`05_WaveNet_Implementation`**: Constructing a hierarchical CNN-like architecture (WaveNet) for structured sequence generation.
-6. **`06_Transformer_GPT_From_Scratch`**: Building a generative pre-trained transformer (GPT), including self-attention mechanisms, multi-head attention, and positional encoding.
-7. **`07_BPE_Tokenizer`**: Engineering a custom Byte Pair Encoding tokenizer to train LLMs on custom datasets.
+Stages `02` through `07` will be added here as each implementation is completed:
 
-## 💡 Custom Implementations & Experiments
-*(Note: As models are built, they are trained on custom, unique datasets rather than standard tutorial datasets to demonstrate independent engineering and experimentation.)*
+| Stage | Topic | Planned Scope |
+| :--- | :--- | :--- |
+| `02` | Bigram Language Model | Character-level bigram probabilities, bigram counting, negative log-likelihood / cross-entropy loss, single-layer neural bigram model |
+| `03` | MLP Architecture | Character embeddings, hidden `tanh` layer, context window modeling, train/val/test split tuning |
+| `04` | Backprop & BatchNorm | Kaiming init, activation/gradient health diagnostics, Batch Normalization forward/backward math |
+| `05` | WaveNet Architecture | Hierarchical dilated causal convolutions / tree-structured sequence blocks |
+| `06` | Transformer / GPT | Self-attention, multi-head causal attention, positional embeddings, transformer blocks |
+| `07` | BPE Tokenizer | Byte Pair Encoding merge table construction and custom corpus encoding/decoding |
 
-## 🛠️ Tech Stack
-* **Languages:** Python
-* **Libraries:** PyTorch (for Tensor operations), NumPy, Matplotlib, Graphviz (for computational graph visualization)
-* **Concepts:** Calculus, Linear Algebra, Backpropagation, Attention Mechanisms
+## Stack
+- Python 3.13, `numpy`, `matplotlib`, `graphviz`

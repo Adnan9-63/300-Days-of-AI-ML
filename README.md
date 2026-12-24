@@ -1,52 +1,128 @@
-# 🚀 300 Days of AI & ML Journey
+# 300 Days of AI & ML
 
-Welcome to my **300 Days of Artificial Intelligence and Machine Learning** journey! 
-
-I started this journey on **January 5, 2026**, bridging the gap from Data Foundations to advanced Machine Learning and Deep Learning. This repository serves as my personal log, featuring assignments, algorithms, and personal projects as I learn along the way (including coursework from Apna College).
-
-You can follow my daily progress and insights on LinkedIn: **[md-adnan96](https://www.linkedin.com/in/md-adnan96)**.
+A structured hands-on engineering log for the **300 Days of AI & ML** challenge (started January 5, 2026), tracking progression from NumPy array programming and classical Scikit-Learn pipelines through PyTorch deep learning, from-scratch autograd internals, and reinforcement learning. Standalone production applications live in separate repositories; this repository contains notebooks, learning modules, course assignments, and foundational implementations.
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
-The repository is organized by learning modules and domains:
+```text
+300-Days-of-AI-ML/
+├── 01_numpy/                          # NumPy 100 exercises (Q1-Q27)
+├── 02_supervised_learning/            # Regression, classification assignments & CreditWise project
+│   ├── assignments/
+│   │   ├── 01_house_price/
+│   │   ├── 02_employee_turnover/
+│   │   ├── 03_iris_classification/
+│   │   └── 04_shopsmart_ecommerce/
+│   └── projects/creditwise_loan_system/
+├── 03_unsupervised_learning/          # Clustering, PCA, Isolation Forest & SmartCart project
+│   ├── algorithms/
+│   └── projects/smartcart_clustering/
+├── 04_deep_learning_pytorch/          # PyTorch fundamentals, ANN & CNN projects
+│   ├── fundamentals/
+│   └── projects/
+│       ├── ann_datefruit_classification/
+│       ├── ann_powerplant_regression/
+│       ├── cnn_cats_vs_dogs/
+│       └── cnn_cifar10/
+├── 05_dl_from_scratch/                # Micrograd autograd engine & DL-from-scratch roadmap
+│   └── 01_autograd_engine/
+└── 06_reinforcement_learning/         # Tabular RL (Q-Learning, SARSA) & Flappy Bird DQN
+    ├── tabular/
+    └── flappy_bird_dqn/
+```
 
-### 1. 🧮 NumPy Practice (`Numpy_practice`)
-* Core foundations of array manipulation, numerical computing, and data handling using NumPy.
+Module guides:
+- [01_numpy/README.md](01_numpy/README.md)
+- [02_supervised_learning/README.md](02_supervised_learning/README.md)
+- [03_unsupervised_learning/README.md](03_unsupervised_learning/README.md)
+- [04_deep_learning_pytorch/README.md](04_deep_learning_pytorch/README.md)
+- [05_dl_from_scratch/README.md](05_dl_from_scratch/README.md)
+- [06_reinforcement_learning/README.md](06_reinforcement_learning/README.md)
 
-### 2. 📈 Supervised Learning (`Supervised_Learning`)
-Contains various datasets and predictive models:
-* **Assignment 1: House Price Prediction** (Regression)
-* **Assignment 2: Employee Turnover** (Classification)
-* **Assignment 3: Iris Dataset** (Multi-class Classification)
-* **Assignment 4: ShopSmart E-commerce** 
-* **🏆 Minor Project 1 - CreditWise:** A comprehensive Loan Approval Prediction System.
+---
 
-### 3. 🔍 Unsupervised Learning (`Unsupervised_Learning`)
-Exploration of unlabelled data and dimensionality reduction:
-* **Algorithms Implemented:** K-Means, DBSCAN, Hierarchical Clustering, PCA, and Isolation Forest.
-* **🏆 Minor Project 2 - SmartCart:** Customer Segmentation utilizing clustering techniques to identify purchasing behaviors.
+## Selected Benchmarks & Verified Results
 
-### 4. 🧠 Deep Learning (`Deeplearning`)
-Diving into neural networks and computer vision:
-* **ANN (Artificial Neural Networks):** Implementations for both Classification and Regression.
-* **CNN (Convolutional Neural Networks):** CIFAR-10 Image Classification and Cats vs. Dogs binary classification.
-
-### 5. 🤖 Reinforcement Learning (`Reinforcement_learning`)
-Teaching agents to make decisions based on environments:
-* **SARSA Algorithm** implementations.
-* **🎮 Flappy Bird Agent:** An autonomous agent that learns to play Flappy Bird using Deep Q-Networks (DQN) and Experience Replay.
+| Project / Experiment | Module | Model / Method | Dataset | Verified Metric |
+| :--- | :--- | :--- | :--- | :--- |
+| [CreditWise Loan System](02_supervised_learning/projects/creditwise_loan_system/README.md) | `02_supervised_learning` | Tuned / Pruned Decision Tree (9-model benchmark) | 1,000 rows (`loan_approval_data.csv`) | `0.900` Acc, `0.8507` F1, `0.9500` Recall (5-fold CV F1: `0.912`) |
+| [Employee Turnover](02_supervised_learning/assignments/02_employee_turnover/README.md) | `02_supervised_learning` | L1 Lasso Logistic Regression | 1,350 rows (`employee_turnover.csv`) | `87.04%` Acc, `0.8560` F1 |
+| [Iris Classification](02_supervised_learning/assignments/03_iris_classification/README.md) | `02_supervised_learning` | Logistic Regression | 150 rows (`iris.csv`) | `96.00%` Acc |
+| [House Price Prediction](02_supervised_learning/assignments/01_house_price/README.md) | `02_supervised_learning` | Linear Regression | 2,919 rows (`house_price_prediction.csv`) | `R^2` `0.374`, MAE `\$30,830`, RMSE `\$41,139` |
+| [SmartCart Customer Segmentation](03_unsupervised_learning/projects/smartcart_clustering/README.md) | `03_unsupervised_learning` | K-Means + Hierarchical + DBSCAN | 2,240 customers (`smartcart_customers.csv`) | 3 segments (`95%` K-Means/Hierarchical agreement) + 94 DBSCAN outliers (`4.25%`, `eps=3.5`) |
+| [DateFruit Classification](04_deep_learning_pytorch/projects/ann_datefruit_classification/ann_classification.ipynb) | `04_deep_learning_pytorch` | PyTorch 3-layer MLP (`64->64->7`, Adam, 100 epochs) | DateFruit (`datefruit_dataset.csv`) | `93.89%` test accuracy |
+| [PowerPlant Regression](04_deep_learning_pytorch/projects/ann_powerplant_regression/ann_regression.ipynb) | `04_deep_learning_pytorch` | PyTorch Regression ANN | 9,568 rows (`powerplant_data.csv`) | Test MSE `17.82`, `R^2` `0.9377` |
+| [CIFAR-10 Classification](04_deep_learning_pytorch/projects/cnn_cifar10/cnn_cifar10.ipynb) | `04_deep_learning_pytorch` | 3-block PyTorch CNN (10 epochs) | CIFAR-10 | `74.71%` test accuracy |
+| [Cats vs. Dogs Classification](04_deep_learning_pytorch/projects/cnn_cats_vs_dogs/cnn_cats_vs_dogs.ipynb) | `04_deep_learning_pytorch` | 6-conv PyTorch CNN (`17.07M` params, BatchNorm, Dropout `0.5`, Kaggle T4) | 25,002 images (`20,001` train / `5,001` val) | `90.26%` best val accuracy (`0.90` Cat / `0.91` Dog F1) |
+| [PyTorch Tensor Benchmark](04_deep_learning_pytorch/fundamentals/01_tensors_and_gpu_benchmark.ipynb) | `04_deep_learning_pytorch` | `10,000x10,000` matmul (CPU vs. Colab T4 GPU) | Synthetic | `18.20s` CPU vs. `0.52s` GPU (`35.18x` speedup) |
+| [CliffWalking Tabular RL](06_reinforcement_learning/tabular/q_learning_cliffwalking.ipynb) | `06_reinforcement_learning` | Q-Learning vs. SARSA (500 episodes) | Gymnasium `CliffWalking-v1` | Optimal reward `-13` (Q-Learning) vs. safer cliff-avoiding `-17` (SARSA) |
+| [Flappy Bird DQN](06_reinforcement_learning/flappy_bird_dqn/README.md) | `06_reinforcement_learning` | Deep Q-Network (`12->256->2`, Experience Replay) | `FlappyBird-v0` | Peak reward `+12.80` at episode `17,948` ([runs/flappybirdv0.log](06_reinforcement_learning/flappy_bird_dqn/runs/flappybirdv0.log)) |
 
 ---
 
-## 🛠️ Tools & Technologies
-* **Languages:** Python
-* **Libraries:** NumPy, Pandas, Scikit-Learn, TensorFlow/PyTorch (Deep/Reinforcement Learning), Matplotlib, Seaborn
-* **Environment:** Jupyter Notebook
+## Module-by-Module Breakdown
 
-## 🤝 Connect With Me
-If you find this repository helpful, have feedback, or want to discuss AI/ML, feel free to connect with me on [LinkedIn](https://www.linkedin.com/in/md-adnan96)!
+### 1. NumPy Foundations — [`01_numpy/`](01_numpy/README.md)
+- **Key Notebook:** [numpy_100_q01_to_q27.ipynb](01_numpy/numpy_100_q01_to_q27.ipynb)
+- **Topics:** Array indexing, slicing, memory footprint calculations, sentinel values, boolean masking, linear algebra (`matmul` / `@`), and integer/float edge cases from `rougier/numpy-100`.
+- **Status:** In progress (Q1–Q27 completed out of 100; Q27 demonstrates `ValueError` for negative integer powers in `Z**Z`).
+
+### 2. Supervised Learning — [`02_supervised_learning/`](02_supervised_learning/README.md)
+- **Assignments:**
+  - [House Price Prediction](02_supervised_learning/assignments/01_house_price/README.md) ([house_price_prediction.ipynb](02_supervised_learning/assignments/01_house_price/house_price_prediction.ipynb)) — Complete
+  - [Employee Turnover](02_supervised_learning/assignments/02_employee_turnover/README.md) ([employee_turnover.ipynb](02_supervised_learning/assignments/02_employee_turnover/employee_turnover.ipynb)) — Complete
+  - [Iris Classification](02_supervised_learning/assignments/03_iris_classification/README.md) ([iris_classification.ipynb](02_supervised_learning/assignments/03_iris_classification/iris_classification.ipynb)) — Complete
+  - [ShopSmart E-Commerce](02_supervised_learning/assignments/04_shopsmart_ecommerce/README.md) ([shop_smart_ecommerce.ipynb](02_supervised_learning/assignments/04_shopsmart_ecommerce/shop_smart_ecommerce.ipynb)) — **In progress** (code and `data/shop_smart_ecommerce.csv` path fixed; notebook execution pending)
+- **Minor Project 1:** [CreditWise Loan Approval System](02_supervised_learning/projects/creditwise_loan_system/README.md) ([creditwise_loan_system.ipynb](02_supervised_learning/projects/creditwise_loan_system/creditwise_loan_system.ipynb)) — Complete (`9` models compared with 5-fold CV)
+
+### 3. Unsupervised Learning — [`03_unsupervised_learning/`](03_unsupervised_learning/README.md)
+- **Algorithm Notebooks:** [kmeans_blobs.ipynb](03_unsupervised_learning/algorithms/kmeans_blobs.ipynb), [kmeans_iris.ipynb](03_unsupervised_learning/algorithms/kmeans_iris.ipynb), [hierarchical_clustering.ipynb](03_unsupervised_learning/algorithms/hierarchical_clustering.ipynb), [dbscan_clustering.ipynb](03_unsupervised_learning/algorithms/dbscan_clustering.ipynb), [pca_iris.ipynb](03_unsupervised_learning/algorithms/pca_iris.ipynb), and [isolation_forest_thyroid.ipynb](03_unsupervised_learning/algorithms/isolation_forest_thyroid.ipynb) on [thyroid_dataset.csv](03_unsupervised_learning/algorithms/data/thyroid_dataset.csv).
+- **Minor Project 2:** [SmartCart Customer Segmentation](03_unsupervised_learning/projects/smartcart_clustering/README.md) ([smartcart_clustering.ipynb](03_unsupervised_learning/projects/smartcart_clustering/smartcart_clustering.ipynb)) — Complete with 7 exported diagnostic plots in [outputs/plots/](03_unsupervised_learning/projects/smartcart_clustering/outputs/plots/).
+
+### 4. Deep Learning with PyTorch — [`04_deep_learning_pytorch/`](04_deep_learning_pytorch/README.md)
+- **Fundamentals:** [01_tensors_and_gpu_benchmark.ipynb](04_deep_learning_pytorch/fundamentals/01_tensors_and_gpu_benchmark.ipynb) and [04_neuron_linear_check.ipynb](04_deep_learning_pytorch/fundamentals/04_neuron_linear_check.ipynb).
+- **Projects:** DateFruit MLP classification ([ann_classification.ipynb](04_deep_learning_pytorch/projects/ann_datefruit_classification/ann_classification.ipynb)), Combined Cycle Power Plant regression ([ann_regression.ipynb](04_deep_learning_pytorch/projects/ann_powerplant_regression/ann_regression.ipynb)), CIFAR-10 CNN ([cnn_cifar10.ipynb](04_deep_learning_pytorch/projects/cnn_cifar10/cnn_cifar10.ipynb)), and Cats vs. Dogs CNN ([cnn_cats_vs_dogs.ipynb](04_deep_learning_pytorch/projects/cnn_cats_vs_dogs/cnn_cats_vs_dogs.ipynb)).
+- **Status:** Projects complete; PyTorch fundamentals track actively expanding (covering tensors, autograd, and training pipelines).
+
+### 5. Deep Learning From Scratch — [`05_dl_from_scratch/`](05_dl_from_scratch/README.md)
+- **Key Notebook:** [micrograd_from_scratch.ipynb](05_dl_from_scratch/01_autograd_engine/micrograd_from_scratch.ipynb)
+- **Topics:** Numerical derivatives, scalar `Value` nodes with parent pointers (`_prev`), operator tracking (`_op`), and Graphviz DAG rendering.
+- **Status:** In progress — forward pass and Graphviz computation graph complete; `_backward`, topological sort `backward()`, `tanh`, and `Neuron`/`Layer`/`MLP` modules next. Roadmap stages `02`–`07` are documented in [`05_dl_from_scratch/README.md`](05_dl_from_scratch/README.md).
+
+### 6. Reinforcement Learning — [`06_reinforcement_learning/`](06_reinforcement_learning/README.md)
+- **Tabular RL:** [q_learning_cliffwalking.ipynb](06_reinforcement_learning/tabular/q_learning_cliffwalking.ipynb) and [sarsa_cliffwalking.ipynb](06_reinforcement_learning/tabular/sarsa_cliffwalking.ipynb) on Gymnasium `CliffWalking-v1`.
+- **Flappy Bird DQN:** [flappy_bird_dqn/](06_reinforcement_learning/flappy_bird_dqn/README.md) — modular PyTorch implementation across [agent.py](06_reinforcement_learning/flappy_bird_dqn/agent.py), [dqn.py](06_reinforcement_learning/flappy_bird_dqn/dqn.py), [experience_replay.py](06_reinforcement_learning/flappy_bird_dqn/experience_replay.py), [game_flappy_bird.py](06_reinforcement_learning/flappy_bird_dqn/game_flappy_bird.py), and [parameters.yaml](06_reinforcement_learning/flappy_bird_dqn/parameters.yaml).
+- **Status:** Complete through 17,948+ logged training episodes.
 
 ---
-*Consistency is the key to mastering AI. Let's keep learning!* 💡
+
+## Setup & Reproducibility
+
+### Local Environment
+Tested on Python 3.13 (Conda / virtual environment):
+
+```bash
+git clone https://github.com/Adnan9-63/300-Days-of-AI-ML.git
+cd 300-Days-of-AI-ML
+
+python -m venv .venv
+# Linux / macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+
+pip install numpy pandas scikit-learn matplotlib seaborn scipy kneed graphviz pyyaml jupyterlab
+```
+
+Install PyTorch (with CUDA if a compatible GPU is available) via the official selector at [pytorch.org](https://pytorch.org/get-started/locally/), plus `torchvision` for CIFAR-10 and `gymnasium flappy-bird-gymnasium pygame` for the RL module, then run `jupyter lab`.
+
+### Data & Model Checkpoints Policy
+- **Small CSVs** are tracked directly inside each experiment's `data/` directory so notebooks run relative to their folder.
+- **Large datasets** are excluded via [.gitignore](.gitignore): CIFAR-10 auto-downloads via `torchvision.datasets.CIFAR10(root="./data")` when running [cnn_cifar10.ipynb](04_deep_learning_pytorch/projects/cnn_cifar10/cnn_cifar10.ipynb); [cnn_cats_vs_dogs.ipynb](04_deep_learning_pytorch/projects/cnn_cats_vs_dogs/cnn_cats_vs_dogs.ipynb) targets Kaggle's `/kaggle/input/datasets/shaunthesheep/microsoft-catsvsdogs-dataset` directory.
+- **Trained weights** (`*.pt`, `*.pth`, `*.onnx`) are gitignored, whereas training text logs such as [runs/flappybirdv0.log](06_reinforcement_learning/flappy_bird_dqn/runs/flappybirdv0.log) stay tracked.
+
+---
+
+## Author
+
+**Md Adnan** — GitHub: [https://github.com/Adnan9-63](https://github.com/Adnan9-63) | LinkedIn: [https://www.linkedin.com/in/md-adnan96](https://www.linkedin.com/in/md-adnan96)

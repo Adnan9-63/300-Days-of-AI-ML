@@ -1,23 +1,18 @@
-# 📈 Supervised Learning
+# Supervised Learning (`02_supervised_learning`)
 
-This module focuses on predictive modeling using labeled datasets. It covers both **Regression** (predicting continuous values) and **Classification** (predicting categorical values) techniques.
+Classical regression and classification workflows implemented with `scikit-learn`, `pandas`, `numpy`, `matplotlib`, and `seaborn`.
 
-## 📂 Contents
+## Assignments & Projects
 
-* **Assignment 1: House Price Prediction (`Assignment_1_HousePrice/`)**  
-  Predicting real estate prices using regression techniques.
-* **Assignment 2: Employee Turnover (`Assignment_2_EmployeeTurnover/`)**  
-  A classification model to predict whether an employee will leave the company based on workplace factors.
-* **Assignment 3: Iris Dataset (`Assignment_3_Iris/`)**  
-  Solving the classic multi-class classification problem.
-* **Assignment 4: ShopSmart E-commerce (`Assignment_4_ShopSmart/`)**  
-  Predictive analysis and modeling on an e-commerce customer dataset.
-* **🏆 Minor Project 1 - CreditWise (`Minor_Project_1_CreditWise/`)**  
-  A comprehensive Loan Approval Prediction System using various classification algorithms to assess default risk and automate loan decisions.
+| Track | Folder | Task & Best Model | Dataset | Verified Result |
+| :--- | :--- | :--- | :--- | :--- |
+| Assignment 1 | [assignments/01_house_price/](assignments/01_house_price/README.md) | House sale price prediction — Linear Regression ([house_price_prediction.ipynb](assignments/01_house_price/house_price_prediction.ipynb)) | [data/house_price_prediction.csv](assignments/01_house_price/data/house_price_prediction.csv) (`2,919` rows) | `R^2` `0.374`, MAE `$30,830`, RMSE `$41,139`, MAPE `18.74%` |
+| Assignment 2 | [assignments/02_employee_turnover/](assignments/02_employee_turnover/README.md) | Employee attrition prediction — Baseline vs. Ridge vs. L1 Lasso Logistic Regression ([employee_turnover.ipynb](assignments/02_employee_turnover/employee_turnover.ipynb)) | [data/employee_turnover.csv](assignments/02_employee_turnover/data/employee_turnover.csv) (`1,350` rows) | L1 Lasso: `87.04%` Acc, `88.14%` Precision, `83.20%` Recall, `0.8560` F1 |
+| Assignment 3 | [assignments/03_iris_classification/](assignments/03_iris_classification/README.md) | Multi-class species classification — KNN (`GridSearchCV` + `Pipeline`), Logistic Regression, GaussianNB ([iris_classification.ipynb](assignments/03_iris_classification/iris_classification.ipynb)) | [data/iris.csv](assignments/03_iris_classification/data/iris.csv) (`150` rows; 50% train split, 100% eval) | Logistic Regression: `96.00%` Acc; Pipeline KNN (`k=3`) & Naive Bayes: `95.33%` |
+| Assignment 4 | [assignments/04_shopsmart_ecommerce/](assignments/04_shopsmart_ecommerce/README.md) | E-commerce session conversion — Decision Tree (Baseline, Pre-Pruned, Post-Pruned `ccp_alpha`, `GridSearchCV`) ([shop_smart_ecommerce.ipynb](assignments/04_shopsmart_ecommerce/shop_smart_ecommerce.ipynb)) | [data/shop_smart_ecommerce.csv](assignments/04_shopsmart_ecommerce/data/shop_smart_ecommerce.csv) (`12,330` rows) | Pending execution (`data/` path fixed; target benchmark `F1 > 0.55`) |
+| Minor Project 1 | [projects/creditwise_loan_system/](projects/creditwise_loan_system/README.md) | CreditWise Loan Approval System — 9-model classification benchmark ([creditwise_loan_system.ipynb](projects/creditwise_loan_system/creditwise_loan_system.ipynb)) | [data/loan_approval_data.csv](projects/creditwise_loan_system/data/loan_approval_data.csv) (`1,000` rows) | Tuned/Pruned Decision Tree: `0.900` Acc, `0.8507` F1, `0.9500` Recall, 5-fold CV F1 `0.912` |
 
-*Note: Each project/assignment folder contains its own specific `README.md` with further details on the problem statement and dataset.*
-
-## 🛠️ Tools & Libraries
-* Scikit-Learn (sklearn)
-* Pandas & NumPy
-* Matplotlib & Seaborn
+## Stack
+- `pandas`, `numpy`
+- `scikit-learn` (`train_test_split`, `StandardScaler`, `Pipeline`, `GridSearchCV`, linear models, Decision Trees, KNN, GaussianNB)
+- `matplotlib`, `seaborn`

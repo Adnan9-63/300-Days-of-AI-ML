@@ -1,47 +1,33 @@
-# 🧠 Unsupervised Machine Learning
+# Unsupervised Learning (`03_unsupervised_learning`)
 
-Welcome to the **Unsupervised Machine Learning** module of my [300-Days-of-AI-ML](https://github.com/Adnan9-63/300-Days-of-AI-ML) journey! (Days 104 - 118)
+Clustering, dimensionality reduction, and anomaly detection experiments on unlabeled datasets using `scikit-learn`, `scipy`, `kneed`, `pandas`, `matplotlib`, and `seaborn`.
 
-In the Supervised Learning period, algorithms were trained on data with definitive "answer keys" (labels). In this phase, the training wheels come off. This folder contains my code, notes, and experiments focused on finding hidden structures, patterns, and anomalies in strictly **unlabeled data**.
+## Topics Covered
 
-## 🚀 Topics Covered
+1. **Clustering**
+   - K-Means clustering, centroid initialization, Elbow Method (including automated detection with `kneed`), and Silhouette Score selection.
+   - Hierarchical / Agglomerative clustering and Ward-linkage dendrogram analysis.
+   - Density-based clustering (DBSCAN) on non-linear manifolds (`make_moons`) and noise/outlier separation.
+2. **Dimensionality Reduction**
+   - Principal Component Analysis (PCA) reducing 4D Iris features into 2 principal components (`72.96%` + `22.85%` variance explained).
+3. **Anomaly Detection**
+   - Isolation Forests and Local Outlier Factor (LOF) on medical thyroid measurements ([algorithms/data/thyroid_dataset.csv](algorithms/data/thyroid_dataset.csv)).
 
-### 1. Clustering
-Grouping similar data points together without prior labels.
-*   **K-Means Clustering:** Understanding centroids, the Random Initialization Trap, and hyperparameter tuning.
-*   **Hierarchical Clustering:** Building and interpreting Dendrograms using Ward's linkage.
-*   **DBSCAN:** Density-based clustering designed to handle complex, non-linear data shapes where K-Means fails.
-*   **Evaluation Metrics:** Implementing the **Elbow Method** and calculating **Silhouette Scores** to mathematically determine the optimal number of clusters ($K$).
+## Notebooks & Projects
 
-### 2. Dimensionality Reduction
-*   **Principal Component Analysis (PCA):** Step-by-step mathematical reduction of high-dimensional datasets into 2D/3D spaces while preserving maximum variance for visualization and efficiency.
+### Algorithm Studies (`algorithms/`)
+- [algorithms/kmeans_blobs.ipynb](algorithms/kmeans_blobs.ipynb) — K-Means clustering on synthetic blobs (`make_blobs`) with Elbow & Silhouette analysis.
+- [algorithms/kmeans_iris.ipynb](algorithms/kmeans_iris.ipynb) — Applying K-Means clustering to the Iris dataset.
+- [algorithms/hierarchical_clustering.ipynb](algorithms/hierarchical_clustering.ipynb) — Agglomerative clustering and dendrogram visualization on Iris.
+- [algorithms/dbscan_clustering.ipynb](algorithms/dbscan_clustering.ipynb) — DBSCAN on Iris and direct K-Means vs. DBSCAN comparison on non-linear `make_moons` data.
+- [algorithms/pca_iris.ipynb](algorithms/pca_iris.ipynb) — PCA projection of Iris features with explained variance ratio analysis.
+- [algorithms/isolation_forest_thyroid.ipynb](algorithms/isolation_forest_thyroid.ipynb) — Anomaly detection with Isolation Forest and LOF on [algorithms/data/thyroid_dataset.csv](algorithms/data/thyroid_dataset.csv).
 
-### 3. Anomaly Detection
-Identifying rare items, events, or observations that raise suspicions by differing significantly from the majority of the data.
-*   **Isolation Forests**
-*   **Local Outlier Factor (LOF)**
-*   **DBSCAN (for noise/outlier detection)**
+### Minor Project 2 (`projects/smartcart_clustering/`)
+- [projects/smartcart_clustering/README.md](projects/smartcart_clustering/README.md) & [projects/smartcart_clustering/smartcart_clustering.ipynb](projects/smartcart_clustering/smartcart_clustering.ipynb) — End-to-end customer segmentation combining K-Means (`K=3`), Hierarchical Clustering (`95%` agreement), and DBSCAN outlier profiling (`94` VIP outliers / `4.25%`) on `2,240` customer records.
 
----
-
-## 💻 Practical Implementations & Notebooks
-
-This directory includes several hands-on Jupyter Notebooks where I implemented these algorithms from scratch using `scikit-learn`:
-
-*   [`KMeansForIris.ipynb`](./KMeansForIris.ipynb) & [`hierarchical_clustering.ipynb`](./hierarchical_clustering.ipynb): Applying K-Means and Agglomerative Clustering to the classic Iris dataset, including PCA for 2D visualization.
-*   [`DBSCAN.ipynb`](./DBSCAN.ipynb): A direct comparison of K-Means vs. DBSCAN on non-linear data (`make_moons`), proving why density-based clustering is necessary for complex shapes.
-*   [`isolation_forest.ipynb`](./isolation_forest.ipynb): Real-world anomaly detection! Using Isolation Forests and LOF on a medical **Thyroid Dataset** to successfully isolate high-risk outlier patients from the normal distribution.
-*   **Automated K-Selection**: Scripts demonstrating how to programmatically find the elbow point using the `kneed` library.
-
----
-
-## 🛠️ Tech Stack & Dependencies
-
-To run the notebooks in this folder, you will need the following Python libraries:
-*   `pandas` & `numpy` (Data manipulation)
-*   `matplotlib` & `seaborn` (Data visualization)
-*   `scikit-learn` (ML algorithms and preprocessing)
-*   `kneed` (For automating the Elbow Method)
+## Dependencies
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn kneed
+pip install pandas numpy matplotlib seaborn scikit-learn scipy kneed
+```

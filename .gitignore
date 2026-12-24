@@ -1,7 +1,25 @@
-# Jupyter
+# Python & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter & Anaconda
 .ipynb_checkpoints/
 .virtual_documents/
-
-# Anaconda
 anaconda_projects/
-Deeplearning/data/
+
+# Datasets & model artifacts
+**/data/cifar-10*
+**/cifar-10-batches-py/
+*.pt
+*.pth
+*.onnx
+*.tar.gz
+*.zip
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

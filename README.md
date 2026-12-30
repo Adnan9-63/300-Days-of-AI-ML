@@ -19,8 +19,9 @@ A structured hands-on engineering log for the **300 Days of AI & ML** challenge 
 ├── 03_unsupervised_learning/          # Clustering, PCA, Isolation Forest & SmartCart project
 │   ├── algorithms/
 │   └── projects/smartcart_clustering/
-├── 04_deep_learning_pytorch/          # PyTorch fundamentals, ANN & CNN projects
-│   ├── fundamentals/
+├── 04_deep_learning_pytorch/          # PyTorch fundamentals (01-13), ANN & CNN projects
+│   ├── fundamentals/                  # Tensors, autograd, DataLoader, ANN, Optuna, CNN, VGG16, RNN, LSTM
+│   │   └── data/                      # fmnist_small.csv (12.70 MB Fashion-MNIST subset)
 │   └── projects/
 │       ├── ann_datefruit_classification/
 │       ├── ann_powerplant_regression/
@@ -57,6 +58,8 @@ Module guides:
 | [CIFAR-10 Classification](04_deep_learning_pytorch/projects/cnn_cifar10/cnn_cifar10.ipynb) | `04_deep_learning_pytorch` | 3-block PyTorch CNN (10 epochs) | CIFAR-10 | `74.71%` test accuracy |
 | [Cats vs. Dogs Classification](04_deep_learning_pytorch/projects/cnn_cats_vs_dogs/cnn_cats_vs_dogs.ipynb) | `04_deep_learning_pytorch` | 6-conv PyTorch CNN (`17.07M` params, BatchNorm, Dropout `0.5`, Kaggle T4) | 25,002 images (`20,001` train / `5,001` val) | `90.26%` best val accuracy (`0.90` Cat / `0.91` Dog F1) |
 | [PyTorch Tensor Benchmark](04_deep_learning_pytorch/fundamentals/01_tensors_and_gpu_benchmark.ipynb) | `04_deep_learning_pytorch` | `10,000x10,000` matmul (CPU vs. Colab T4 GPU) | Synthetic | `18.20s` CPU vs. `0.52s` GPU (`35.18x` speedup) |
+| [Fashion-MNIST CNN (GPU)](04_deep_learning_pytorch/fundamentals/10_cnn_fashion_mnist.ipynb) | `04_deep_learning_pytorch` | 2-block PyTorch CNN (`Conv2d` + `BatchNorm2d` + `Dropout(0.4)`, 100 ep, Colab GPU) | 60,000 rows (`/content/fashion-mnist_train.csv`) | `92.62%` test accuracy (vs. `88.69%` GPU ANN, `89.08%` Optuna ANN) |
+| [LSTM Next-Word Predictor](04_deep_learning_pytorch/fundamentals/13_lstm_next_word_predictor.ipynb) | `04_deep_learning_pytorch` | `Embedding(289,100) -> LSTM(100,150) -> Linear(150,289)` (`Adam`, 50 ep) | Inline 78-line FAQ (`942` sequences) | `95.65%` train accuracy (final loss `4.3819`) |
 | [CliffWalking Tabular RL](06_reinforcement_learning/tabular/q_learning_cliffwalking.ipynb) | `06_reinforcement_learning` | Q-Learning vs. SARSA (500 episodes) | Gymnasium `CliffWalking-v1` | Optimal reward `-13` (Q-Learning) vs. safer cliff-avoiding `-17` (SARSA) |
 | [Flappy Bird DQN](06_reinforcement_learning/flappy_bird_dqn/README.md) | `06_reinforcement_learning` | Deep Q-Network (`12->256->2`, Experience Replay) | `FlappyBird-v0` | Peak reward `+12.80` at episode `17,948` ([runs/flappybirdv0.log](06_reinforcement_learning/flappy_bird_dqn/runs/flappybirdv0.log)) |
 
@@ -82,9 +85,12 @@ Module guides:
 - **Minor Project 2:** [SmartCart Customer Segmentation](03_unsupervised_learning/projects/smartcart_clustering/README.md) ([smartcart_clustering.ipynb](03_unsupervised_learning/projects/smartcart_clustering/smartcart_clustering.ipynb)) — Complete with 7 exported diagnostic plots in [outputs/plots/](03_unsupervised_learning/projects/smartcart_clustering/outputs/plots/).
 
 ### 4. Deep Learning with PyTorch — [`04_deep_learning_pytorch/`](04_deep_learning_pytorch/README.md)
-- **Fundamentals:** [01_tensors_and_gpu_benchmark.ipynb](04_deep_learning_pytorch/fundamentals/01_tensors_and_gpu_benchmark.ipynb) and [04_neuron_linear_check.ipynb](04_deep_learning_pytorch/fundamentals/04_neuron_linear_check.ipynb).
+- **Fundamentals (`01`–`13`):**
+  - Core Mechanics & Training: [01_tensors_and_gpu_benchmark.ipynb](04_deep_learning_pytorch/fundamentals/01_tensors_and_gpu_benchmark.ipynb), [02_autograd.ipynb](04_deep_learning_pytorch/fundamentals/02_autograd.ipynb), [03_training_pipeline.ipynb](04_deep_learning_pytorch/fundamentals/03_training_pipeline.ipynb), [04_nn_module_and_linear_check.ipynb](04_deep_learning_pytorch/fundamentals/04_nn_module_and_linear_check.ipynb), [05_dataset_and_dataloader.ipynb](04_deep_learning_pytorch/fundamentals/05_dataset_and_dataloader.ipynb)
+  - Fashion-MNIST & Transfer Learning: [06_ann_fashion_mnist.ipynb](04_deep_learning_pytorch/fundamentals/06_ann_fashion_mnist.ipynb) (`83.25%` on [fmnist_small.csv](04_deep_learning_pytorch/fundamentals/data/fmnist_small.csv)), [07_ann_fashion_mnist_gpu.ipynb](04_deep_learning_pytorch/fundamentals/07_ann_fashion_mnist_gpu.ipynb) (`88.69%`), [08_ann_fashion_mnist_optimized.ipynb](04_deep_learning_pytorch/fundamentals/08_ann_fashion_mnist_optimized.ipynb) (`88.33%`), [09_optuna_hyperparameter_tuning.ipynb](04_deep_learning_pytorch/fundamentals/09_optuna_hyperparameter_tuning.ipynb) (`89.08%`), [10_cnn_fashion_mnist.ipynb](04_deep_learning_pytorch/fundamentals/10_cnn_fashion_mnist.ipynb) (`92.62%`), [11_transfer_learning_fashion_mnist.ipynb](04_deep_learning_pytorch/fundamentals/11_transfer_learning_fashion_mnist.ipynb) (VGG16, partial Colab run)
+  - Sequence Models: [12_rnn_qa_system.ipynb](04_deep_learning_pytorch/fundamentals/12_rnn_qa_system.ipynb) and [13_lstm_next_word_predictor.ipynb](04_deep_learning_pytorch/fundamentals/13_lstm_next_word_predictor.ipynb) (`95.65%` train accuracy)
 - **Projects:** DateFruit MLP classification ([ann_classification.ipynb](04_deep_learning_pytorch/projects/ann_datefruit_classification/ann_classification.ipynb)), Combined Cycle Power Plant regression ([ann_regression.ipynb](04_deep_learning_pytorch/projects/ann_powerplant_regression/ann_regression.ipynb)), CIFAR-10 CNN ([cnn_cifar10.ipynb](04_deep_learning_pytorch/projects/cnn_cifar10/cnn_cifar10.ipynb)), and Cats vs. Dogs CNN ([cnn_cats_vs_dogs.ipynb](04_deep_learning_pytorch/projects/cnn_cats_vs_dogs/cnn_cats_vs_dogs.ipynb)).
-- **Status:** Projects complete; PyTorch fundamentals track actively expanding (covering tensors, autograd, and training pipelines).
+- **Status:** Complete 13-notebook fundamentals track and 4 projects (`06`/`11` use Colab/cwd paths for `fmnist_small.csv`, `07`–`10`/`12` use Colab `/content/...` CSV paths, and `11` evaluation cells remain unexecuted).
 
 ### 5. Deep Learning From Scratch — [`05_dl_from_scratch/`](05_dl_from_scratch/README.md)
 - **Key Notebook:** [micrograd_from_scratch.ipynb](05_dl_from_scratch/01_autograd_engine/micrograd_from_scratch.ipynb)
@@ -117,9 +123,9 @@ pip install numpy pandas scikit-learn matplotlib seaborn scipy kneed graphviz py
 Install PyTorch (with CUDA if a compatible GPU is available) via the official selector at [pytorch.org](https://pytorch.org/get-started/locally/), plus `torchvision` for CIFAR-10 and `gymnasium flappy-bird-gymnasium pygame` for the RL module, then run `jupyter lab`.
 
 ### Data & Model Checkpoints Policy
-- **Small CSVs** are tracked directly inside each experiment's `data/` directory so notebooks run relative to their folder.
-- **Large datasets** are excluded via [.gitignore](.gitignore): CIFAR-10 auto-downloads via `torchvision.datasets.CIFAR10(root="./data")` when running [cnn_cifar10.ipynb](04_deep_learning_pytorch/projects/cnn_cifar10/cnn_cifar10.ipynb); [cnn_cats_vs_dogs.ipynb](04_deep_learning_pytorch/projects/cnn_cats_vs_dogs/cnn_cats_vs_dogs.ipynb) targets Kaggle's `/kaggle/input/datasets/shaunthesheep/microsoft-catsvsdogs-dataset` directory.
-- **Trained weights** (`*.pt`, `*.pth`, `*.onnx`) are gitignored, whereas training text logs such as [runs/flappybirdv0.log](06_reinforcement_learning/flappy_bird_dqn/runs/flappybirdv0.log) stay tracked.
+- **Small & Subset CSVs:** Tracked inside each experiment's `data/` directory (including [fmnist_small.csv](04_deep_learning_pytorch/fundamentals/data/fmnist_small.csv), `12.70 MB`) so datasets live alongside their modules. Note that Colab-authored PyTorch fundamentals notebooks (`06`–`10`, `11`, `12`) still contain `/content/...` or cwd CSV paths in code cells.
+- **Large / External Datasets:** Excluded via [.gitignore](.gitignore) or hosted externally: CIFAR-10 auto-downloads via `torchvision.datasets.CIFAR10(root="./data")` when running [cnn_cifar10.ipynb](04_deep_learning_pytorch/projects/cnn_cifar10/cnn_cifar10.ipynb); [cnn_cats_vs_dogs.ipynb](04_deep_learning_pytorch/projects/cnn_cats_vs_dogs/cnn_cats_vs_dogs.ipynb) targets Kaggle's `/kaggle/input/datasets/shaunthesheep/microsoft-catsvsdogs-dataset` directory; and Colab notebooks `07`–`10` / `12` reference external CSVs (`fashion-mnist_train.csv` and `100_Unique_QA_Dataset.csv`).
+- **Trained Weights:** Model weights (`*.pt`, `*.pth`, `*.onnx`) are gitignored, whereas training text logs such as [runs/flappybirdv0.log](06_reinforcement_learning/flappy_bird_dqn/runs/flappybirdv0.log) stay tracked.
 
 ---
 

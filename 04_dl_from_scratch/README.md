@@ -1,4 +1,4 @@
-# Deep Learning from Scratch (`05_dl_from_scratch`)
+# Deep Learning from Scratch (`04_dl_from_scratch`)
 
 Low-level implementations of automatic differentiation, language modeling architectures, backpropagation internals, and tokenization built directly from Python/PyTorch tensor primitives without high-level training abstractions.
 

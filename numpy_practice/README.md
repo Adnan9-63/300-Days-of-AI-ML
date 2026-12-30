@@ -1,4 +1,4 @@
-# NumPy Practice (`01_numpy`)
+# NumPy Practice (`numpy_practice`)
 
 Working through the [rougier/numpy-100](https://github.com/rougier/numpy-100) exercise set in [numpy_100_q01_to_q27.ipynb](numpy_100_q01_to_q27.ipynb) to build fluency with vectorization, memory layout, broadcasting, and array indexing.
 

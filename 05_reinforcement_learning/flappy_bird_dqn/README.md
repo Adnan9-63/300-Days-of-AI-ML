@@ -80,7 +80,7 @@ flappy_bird_dqn/
 
 ```bash
 git clone https://github.com/Adnan9-63/300-Days-of-AI-ML.git
-cd 300-Days-of-AI-ML/06_reinforcement_learning/flappy_bird_dqn
+cd 300-Days-of-AI-ML/05_reinforcement_learning/flappy_bird_dqn
 
 pip install gymnasium flappy-bird-gymnasium torch pyyaml pygame
 ```

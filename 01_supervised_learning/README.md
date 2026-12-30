@@ -1,4 +1,4 @@
-# Supervised Learning (`02_supervised_learning`)
+# Supervised Learning (`01_supervised_learning`)
 
 Classical regression and classification workflows implemented with `scikit-learn`, `pandas`, `numpy`, `matplotlib`, and `seaborn`.
 

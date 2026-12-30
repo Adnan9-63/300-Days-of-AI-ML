@@ -1,4 +1,4 @@
-# Unsupervised Learning (`03_unsupervised_learning`)
+# Unsupervised Learning (`02_unsupervised_learning`)
 
 Clustering, dimensionality reduction, and anomaly detection experiments on unlabeled datasets using `scikit-learn`, `scipy`, `kneed`, `pandas`, `matplotlib`, and `seaborn`.
 

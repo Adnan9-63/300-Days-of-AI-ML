@@ -1,4 +1,4 @@
-# Reinforcement Learning (`06_reinforcement_learning`)
+# Reinforcement Learning (`05_reinforcement_learning`)
 
 Experiments with tabular Temporal-Difference control in discrete Gymnasium environments and function approximation using Deep Q-Networks (DQN) in PyTorch.
 

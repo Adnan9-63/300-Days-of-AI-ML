@@ -1,4 +1,4 @@
-# Deep Learning with PyTorch (`04_deep_learning_pytorch`)
+# Deep Learning with PyTorch (`03_deep_learning_pytorch`)
 
 PyTorch fundamentals (`01`–`13`) and neural network projects spanning tabular MLPs, CNNs, transfer learning, RNNs, and LSTMs. All notebooks in this module are implemented strictly in **PyTorch** (`torch`, `torch.nn`, `torch.optim`, `torch.utils.data`, `torchvision`).
 
